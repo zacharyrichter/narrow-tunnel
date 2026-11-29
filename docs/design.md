@@ -26,11 +26,11 @@ Rules on the tunnel interface, evaluated top to bottom, first match wins:
 | Admin extras | the admin laptop and phone, by their single addresses | An internal web tool, and HTTPS to the management web front doors |
 | Admin extras | the admin laptop only | The file share, the SIEM agent port, SSH to the bastion |
 | Admin extras | the admin phone only | One more internal web tool |
-| **Internet only** | every device | Anything that is **not** a private range |
+| **Internet only** | every device | Anything that is **not** one of the router's own networks |
 
 Three details make this safe:
 
-- **The last rule is a negation.** It allows traffic to everything except an alias of the private ranges. A device with no extra rule therefore can't reach a management address, an app server directly or another tunnel device, even though it is on the same tunnel subnet. Client-to-client traffic is blocked by the same rule.
+- **The last rule is a negation.** It allows traffic to everything except an alias that holds every network the router is attached to, the tunnel's own network included. "The internet" here means everything outside those networks. A device with no extra rule therefore can't reach a management address, an app server directly or another tunnel device, even though it is on the same tunnel subnet. Client-to-client traffic is blocked by the same rule. How that alias is kept complete is in [same-rules-every-zone](https://github.com/zacharyrichter/same-rules-every-zone).
 - **Extra access is an alias with one member.** Each admin device has its own single-address alias. A new rule names that alias; it never names the tunnel subnet. That makes "who can do this" a list that can be read.
 - **Order matters, so the broad rules are narrow and the negation is last.** The default rules are for named destinations only. Nothing before the last rule allows an open-ended destination.
 

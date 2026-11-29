@@ -14,7 +14,7 @@ The router terminates the home tunnel. Every device has the same two tunnels, a 
 
 ## The ideas that matter
 
-1. **One default scope, extra rules per device.** Everyone gets DNS, time, printing, the reverse proxy and the media server. The last rule is "the internet and nothing private", so a device with no extra rule can't reach any other internal range or any other device.
+1. **One default scope, extra rules per device.** Everyone gets DNS, time, printing, the reverse proxy and the media server. The last rule is "anywhere that isn't one of the router's own networks", so a device with no extra rule can't reach any internal network or any other device.
 2. **Extra reach is a rule on one address, never a wider default.** The admin devices get a few more rules, each written against the one tunnel address of the one device. Giving a device more means adding it to a rule, not loosening one.
 3. **Full tunnel for both IP families.** Every profile routes everything, IPv4 and IPv6, into the tunnel. The home network has no IPv6, so routing it into the tunnel means it can't leak out of the side.
 4. **Every peer has a preshared key, on both servers.** A profile without it imports fine and never connects, so a half-built profile can't quietly work without it.
@@ -42,6 +42,7 @@ The router terminates the home tunnel. Every device has the same two tunnels, a 
 - [assume-it-walks](https://github.com/zacharyrichter/assume-it-walks): how the laptop decides when to bring the home tunnel up.
 - [trust-no-cache](https://github.com/zacharyrichter/trust-no-cache): the VPS, its firewall and its DNS.
 - [one-front-door](https://github.com/zacharyrichter/one-front-door): the sign-in behind the web apps.
+- [same-rules-every-zone](https://github.com/zacharyrichter/same-rules-every-zone): the rest of the router's rules, including how "the router's own networks" is kept up to date.
 
 Everything here is sanitized: the domain is `example.net`, addresses are `10.200.x.x` for the tunnels and `10.0.x.x` elsewhere, devices are named by role, and keys are placeholders.
 

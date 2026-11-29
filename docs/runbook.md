@@ -26,4 +26,4 @@ Switch back the same way. Nothing else changes: the device keeps one address on 
 
 ## Change what a device can reach
 
-Edit the alias for that one device, or add a rule that names it. Then run the checks in [`verification.md`](verification.md), including the one that confirms a device with no extra rule still can't reach the private ranges.
+Edit the alias for that one device, or add a rule that names it. Then run the checks in [`verification.md`](verification.md), including the one that confirms a device with no extra rule still can't reach any internal network.

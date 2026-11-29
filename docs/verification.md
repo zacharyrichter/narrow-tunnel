@@ -36,7 +36,7 @@ curl --max-time 5 -s -o /dev/null -w '%{http_code}\n' https://<an app behind the
 # answers (the app's sign-in or a redirect)
 curl --max-time 5 -s -o /dev/null -w '%{http_code}\n' https://<a management web front door>/
 # times out
-nc -zv -w 3 <a private address that is not on the default list> 22
+nc -zv -w 3 <an internal address that is not on the default list> 22
 # times out
 ping -c 2 -W 2 <another tunnel device's address>
 # no reply
